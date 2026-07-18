@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualización de Datos Interactiva - SENAE 2025</title>
+    
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div id="progress-bar"></div>
+
+    <!-- Menú de Navegación Lateral (Fijo) -->
+    <nav class="side-navigation" aria-label="Navegación de secciones">
+        <ul>
+            <li><a href="#sec-portada" class="nav-dot active" data-tooltip="Portada"></a></li>
+            <li><a href="#sec-introduccion" class="nav-dot" data-tooltip="Introducción"></a></li>
+            <li><a href="#sec-objetivos" class="nav-dot" data-tooltip="Objetivos"></a></li>
+            <li><a href="#sec-kpis" class="nav-dot" data-tooltip="KPIs 2025"></a></li>
+            <li><a href="#sec-hallazgo1" class="nav-dot" data-tooltip="H1: Predominio IVA"></a></li>
+            <li><a href="#sec-hallazgo2" class="nav-dot" data-tooltip="H2: Centralización"></a></li>
+            <li><a href="#sec-hallazgo3" class="nav-dot" data-tooltip="H3: Canales Digitales"></a></li>
+            <li><a href="#sec-hallazgo4" class="nav-dot" data-tooltip="H4: Liquidaciones"></a></li>
+            <li><a href="#sec-hallazgo5" class="nav-dot" data-tooltip="H5: Brecha Liquidez"></a></li>
+            <li><a href="#sec-explorer" class="nav-dot" data-tooltip="Explorador Regional"></a></li>
+            <li><a href="#sec-simulator" class="nav-dot" data-tooltip="Simulador Fiscal"></a></li>
+            <li><a href="#sec-conclusiones" class="nav-dot" data-tooltip="Conclusiones"></a></li>
+            <li><a href="#sec-recomendaciones" class="nav-dot" data-tooltip="Recomendaciones"></a></li>
+            <li><a href="#sec-creditos" class="nav-dot" data-tooltip="Créditos"></a></li>
+        </ul>
+    </nav>
+
+    <!-- Botones de Desplazamiento Directo (Flechas) -->
+    <div class="scroll-controls">
+        <button id="btn-scroll-up" onclick="scrollSection(-1)" aria-label="Sección Anterior">↑</button>
+        <button id="btn-scroll-down" onclick="scrollSection(1)" aria-label="Siguiente Sección">↓</button>
+    </div>
+
+    <!-- [1] Portada -->
+    <section class="panel portada" id="sec-portada">
+        <!-- Canvas para el efecto visual -->
+        <canvas id="particleCanvas"></canvas>
+        <div class="container" style="z-index: 1;">
+            <h1>Análisis SENAE 2025</h1>
+            <p>Visualización de Datos Tributarios mediante Storytelling Interactivo</p>
+            <p><strong>Grupo 3</strong> | Categoría C</p>
+            <p style="margin-top: 3rem; font-size: 1rem; opacity: 0.8;">Desliza para explorar los hallazgos ↓</p>
+        </div>
+    </section>
+
+    <!-- [2] Introducción y Contexto -->
+    <section class="panel" id="sec-introduccion">
+        <div class="container text-left">
+            <h2>Introducción y Contexto</h2>
+            <p>La recaudación aduanera sostiene gran parte del presupuesto del Estado. El problema radica en que el Servicio Nacional de Aduana del Ecuador (SENAE) procesa miles de transacciones al día, lo que dificulta la detección de pérdidas o ineficiencias en tiempo real. Cuando los datos de comercio exterior se analizan tarde o de forma aislada, es casi imposible tomar medidas oportunas.</p>
+            <p>Este panel interactivo centraliza la información transaccional para resolver esa brecha analítica. Al procesar los microdatos de recaudación, la herramienta genera indicadores visuales y simulaciones directas. Esto permite a los tomadores de decisiones auditar el comportamiento aduanero de cada distrito y realizar ajustes operativos basados en datos objetivos.</p>
+        </div>
+    </section>
+
+    <!-- [3] Objetivos del Análisis -->
+    <section class="panel" id="sec-objetivos">
+        <div class="container text-left">
+            <h2>Objetivos del Análisis</h2>
+            <p style="font-size: 1.15rem; margin-bottom: 1.5rem; line-height: 1.6; color: #cbd5e1;"><strong>Objetivo General:</strong> Implementar una plataforma de diagnóstico interactivo para monitorear la recaudación aduanera y evaluar el desempeño logístico de los flujos comerciales en el país.</p>
+            
+            <p style="font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 600; color: #38bdf8;">Objetivos Específicos:</p>
+            <ul>
+                <li><strong>Procesar</strong> los microdatos transaccionales de las aduanas, aplicando criterios de depuración para asegurar la coherencia de las cifras financieras.</li>
+                <li><strong>Correlacionar</strong> los montos recaudados con su ubicación geográfica mediante mapas interactivos, identificando zonas de alta concentración logística como Guayaquil.</li>
+                <li><strong>Evaluar</strong> la participación y velocidad de los canales de pago físicos y digitales para medir el nivel de automatización del sistema aduanero.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- [EXTRA] KPIs Animados -->
+    <section class="panel kpi-section" id="sec-kpis">
+        <div class="container">
+            <h2>Indicadores Clave (2025)</h2>
+            <p style="color: #718096; font-size: 0.9rem; margin-bottom: 2rem;">Haz clic en cada tarjeta para ver más detalles</p>
+            <div class="kpi-grid">
+                <div class="kpi-card" onclick="toggleKpiInfo(this)">
+                    <h3 id="kpi-total">0</h3>
+                    <p>Total Recaudado</p>
+                    <div class="kpi-detail">El 65% de este total proviene exclusivamente del impuesto al Valor Agregado (IVA).</div>
+                </div>
+                <div class="kpi-card" onclick="toggleKpiInfo(this)">
+                    <h3 id="kpi-promedio">0</h3>
+                    <p>Promedio de Pago</p>
+                    <div class="kpi-detail">Las operaciones en el Distrito Guayaquil Marítimo elevan drásticamente esta media nacional.</div>
+                </div>
+                <div class="kpi-card" onclick="toggleKpiInfo(this)">
+                    <h3 id="kpi-max">0</h3>
+                    <p>Pago Máximo</p>
+                    <div class="kpi-detail">Registrado en un solo trámite masivo durante el primer trimestre del año.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [4] Hallazgo 1: Tipos de Impuesto -->
+    <section class="panel" id="sec-hallazgo1">
+        <div class="container">
+            <h2>Hallazgo 1: Predominio Absoluto del IVA</h2>
+            
+            <div class="iframe-container">
+                <div class="flourish-embed flourish-bar-chart-race" data-src="visualisation/29714723"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/29714723/thumbnail" width="100%" alt="bar-chart-race visualization" /></noscript></div> 
+            </div>
+
+            <p class="text-left">El impuesto 07-IVA es el verdadero motor financiero de la institución. Su volumen de recaudación supera sistemáticamente, con un margen de casi 3 a 1, a la segunda fuente de ingresos (01-ARANCEL AD VALOREM) durante todos los meses del 2025.</p>
+        </div>
+    </section>
+
+    <!-- [5] Hallazgo 2: Distritos -->
+    <section class="panel" id="sec-hallazgo2">
+        <div class="container">
+            <h2>Hallazgo 2: Liderazgo Logístico de Guayaquil</h2>
+            
+            <div class="iframe-container">
+                <iframe title="Recaudación por distrito" aria-label="Mapa coroplético" id="chart-aduanas" src="https://datawrapper.dwcdn.net/W8Usn/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="477" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener("message",function(e){if(e.data["datawrapper-height"]!==void 0){var t=document.querySelectorAll("iframe");for(var n in e.data["datawrapper-height"])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data["datawrapper-height"][n]+"px";i.style.height=a}}})}e()})();</script>
+            </div>
+
+            <p class="text-left">La recaudación está fuertemente centralizada. La provincia del Guayas, impulsada por el distrito 028-GUAYAQUIL, lidera la captación de recursos a nivel nacional, duplicando y triplicando el flujo comercial de otras terminales principales como Quito y Manta.</p>
+        </div>
+    </section>
+
+    <!-- [6] Hallazgo 3: Canales de Pago -->
+    <section class="panel" id="sec-hallazgo3">
+        <div class="container">
+            <h2>Hallazgo 3: Consolidación de la Recaudación Digital</h2>
+            
+            <div class="iframe-container">
+                <iframe title="Participación de los canales de pago" aria-label="Gráfico de anillo" id="chart-canales-pago" src="https://datawrapper.dwcdn.net/YmaUy/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="409" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener("message",function(e){if(e.data["datawrapper-height"]!==void 0){var t=document.querySelectorAll("iframe");for(var n in e.data["datawrapper-height"])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data["datawrapper-height"][n]+"px";i.style.height=a}}})}e()})();</script>
+            </div>
+
+            <p class="text-left">La digitalización de trámites es una realidad consolidada. Más del 48% de las transacciones se concentran en plataformas virtuales (25,64% por Internet y 22,38% mediante Otros Dispositivos), desplazando a las ventanillas físicas tradicionales a un tercer plano.</p>
+        </div>
+    </section>
+
+    <!-- [7] Hallazgo 4: Fluctuación y Liquidaciones -->
+    <section class="panel" id="sec-hallazgo4">
+        <div class="container">
+            <h2>Hallazgo 4: Volatilidad y Caídas de Ingresos</h2>
+            
+            <div class="iframe-container">
+                <iframe title="Comportamiento y Tendencia de la Recaudación" aria-label="Column Chart" id="chart-tendencias-recaudacion" src="https://datawrapper.dwcdn.net/EV2tC/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="432" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener("message",function(e){if(e.data["datawrapper-height"]!==void 0){var t=document.querySelectorAll("iframe");for(var n in e.data["datawrapper-height"])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data["datawrapper-height"][n]+"px";i.style.height=a}}})}e()})();</script>
+            </div>
+
+            <p class="text-left">Los flujos de caja presentan picos que alcanzan los 4 mil millones de dólares. Sin embargo, destaca una variable crítica: cuando los procesos aduaneros ingresan como "02-LIQUIDACIÓN ADICIONAL", la recaudación sufre una caída promedio de 2,46 millones.</p>
+        </div>
+    </section>
+
+    <!-- [8] Hallazgo 5: Gráfico Multivariable -->
+    <section class="panel" id="sec-hallazgo5">
+        <div class="container">
+            <h2>Hallazgo 5: Brecha de Liquidez (Efectivo vs. NC)</h2>
+            
+            <div class="iframe-container">
+                <iframe title="Brecha de Liquidez: Efectivo vs. Notas de Crédito" aria-label="Scatter Plot" id="chart-brecha-liquidez" src="https://datawrapper.dwcdn.net/VxTgA/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="396" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>                
+            </div>
+
+            <p class="text-left">Este gráfico multivariable expone la verdadera composición financiera de los distritos aduaneros. Al separar el volumen transado en el eje vertical, se evidencia una clara brecha de liquidez: los pagos en Efectivo (azul) dominan abrumadoramente las transacciones de alto valor frente a las Notas de Crédito (verde). El tamaño de cada burbuja contextualiza el peso total de recaudación de esa aduana en el país.</p>
+        </div>
+    </section>
+
+    <!-- [8B] Explorador Interactivo de Distritos -->
+    <section class="panel" id="sec-explorer">
+        <div class="container">
+            <h2>Explorador Interactivo de Distritos</h2>
+            <p class="text-left" style="margin-bottom: 2rem;">Selecciona un distrito aduanero de la lista para analizar a profundidad su comportamiento financiero, volumen de transacciones y su balance entre Efectivo y Notas de Crédito.</p>
+            
+            <div class="explorer-widget">
+                <div class="explorer-selector">
+                    <label for="district-select">Distrito a Analizar:</label>
+                    <select id="district-select" onchange="updateDistrictExplorer()">
+                        <!-- Options will be populated in JS -->
+                    </select>
+                </div>
+                
+                <div class="explorer-grid">
+                    <!-- Tarjeta Izquierda: Métricas -->
+                    <div class="explorer-card metrics">
+                        <h3>Métricas del Distrito</h3>
+                        <div class="metric-item">
+                            <span class="label">Total Recaudado</span>
+                            <span class="value" id="exp-total">$0.00</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="label">Trámites Realizados</span>
+                            <span class="value" id="exp-tramites">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="label">Ticket Promedio</span>
+                            <span class="value" id="exp-ticket">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Tarjeta Derecha: Distribución de Pago -->
+                    <div class="explorer-card visualization">
+                        <h3>Composición de Pagos</h3>
+                        <div class="payment-bar-container">
+                            <div class="payment-bar-label">
+                                <span>Efectivo</span>
+                                <span id="pct-efectivo">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill efectivo" id="bar-efectivo" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="payment-bar-container" style="margin-top: 1.5rem;">
+                            <div class="payment-bar-label">
+                                <span>Notas de Crédito</span>
+                                <span id="pct-nc">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill nc" id="bar-nc" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div id="explorer-verdict" class="insight-box" style="margin-top: 1.5rem; font-size: 0.95rem;">
+                            Selecciona un distrito para ver su veredicto.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [8C] Simulador de Políticas de Recaudación -->
+    <section class="panel" id="sec-simulator">
+        <div class="container">
+            <h2>Simulador de Políticas e Impacto Financiero</h2>
+            <p class="text-left" style="margin-bottom: 2rem;">Ajusta las variables de control del SENAE para estimar en tiempo real la recaudación tributaria anual proyectada y evaluar las pérdidas o ganancias teóricas asociadas a decisiones administrativas.</p>
+            
+            <div class="simulator-widget">
+                <div class="simulator-controls">
+                    <!-- Control 1 -->
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="sim-tariff">Ajuste de Aranceles (Ad Valorem)</label>
+                            <span id="val-tariff">+0.0%</span>
+                        </div>
+                        <input type="range" id="sim-tariff" min="-10" max="20" step="0.5" value="0" oninput="runSimulation()">
+                        <div class="slider-labels">
+                            <span>-10%</span>
+                            <span>0% (Actual)</span>
+                            <span>+20%</span>
+                        </div>
+                    </div>
+                    <!-- Control 2 -->
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="sim-digital">Digitalización de Canales</label>
+                            <span id="val-digital">0%</span>
+                        </div>
+                        <input type="range" id="sim-digital" min="-20" max="40" step="1" value="0" oninput="runSimulation()">
+                        <div class="slider-labels">
+                            <span>-20%</span>
+                            <span>Línea Base</span>
+                            <span>+40%</span>
+                        </div>
+                    </div>
+                    <!-- Control 3 -->
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="sim-liquidation">Eficiencia en Liquidación Adicional</label>
+                            <span id="val-liquidation">50%</span>
+                        </div>
+                        <input type="range" id="sim-liquidation" min="0" max="100" step="5" value="50" oninput="runSimulation()">
+                        <div class="slider-labels">
+                            <span>0% (Manual)</span>
+                            <span>50%</span>
+                            <span>100% (Automatizado)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="simulator-output">
+                    <h3>Recaudación Proyectada (Anual)</h3>
+                    <div class="sim-result-value" id="sim-total-recaudado">$4.22 B</div>
+                    
+                    <div class="sim-difference-badge" id="sim-diff-badge">
+                        <span id="sim-diff-value">±$0.00 (Línea Base)</span>
+                    </div>
+                    
+                    <div class="sim-status-indicator" id="sim-status">
+                        Estado: Estable
+                    </div>
+                    
+                    <div class="insight-box" style="margin-top: 1.5rem; font-size: 0.9rem; border-color: #818cf8;">
+                        <strong>Análisis del Simulador:</strong> <span id="sim-analysis-text">El sistema se encuentra operando bajo las condiciones promedio del año fiscal 2025. Los ingresos netos anuales alcanzan los 4.22 mil millones de dólares.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [9] Conclusiones -->
+    <section class="panel" id="sec-conclusiones">
+        <div class="container text-left">
+            <h2 style="display: block; text-align: center; margin-bottom: 1rem; width: 100%;">Conclusiones del Análisis</h2>
+            <p style="text-align: center; margin-bottom: 3rem; color: #94a3b8; font-size: 1.15rem;">El análisis de los registros aduaneros de 2025 revela la estructura operativa y financiera de la aduana ecuatoriana:</p>
+            
+            <div class="conclusiones-grid">
+                <!-- Card 1: IVA -->
+                <div class="conclusion-card">
+                    <h3>Predominio del IVA</h3>
+                    <p>El Impuesto al Valor Agregado (IVA) representa la mayor fuente de ingresos aduaneros, triplicando la recaudación del Arancel Ad Valorem. Esta cifra indica que los ingresos fiscales del SENAE están ligados al consumo de importaciones terminadas y no a aranceles de protección industrial.</p>
+                </div>
+                
+                <!-- Card 2: Centralización -->
+                <div class="conclusion-card">
+                    <h3>Dependencia Geográfica</h3>
+                    <p><strong>El distrito de Guayaquil Marítimo concentra el 67.45% de la recaudación total del país, superando los $2.98 mil millones.</strong> Esta centralización expone las finanzas públicas a pérdidas operativas severas ante cualquier interrupción o desastre en este nodo logístico.</p>
+                </div>
+                
+                <!-- Card 3: Canales -->
+                <div class="conclusion-card">
+                    <h3>Avance de los Canales Digitales</h3>
+                    <p>Casi la mitad de las transacciones aduaneras se procesan por internet y canales electrónicos. La ventanilla física pierde peso de forma constante. Este cambio agiliza la disponibilidad de caja fiscal y reduce significativamente los costos operativos del procesamiento de pagos.</p>
+                </div>
+                
+                <!-- Card 4: Recomendaciones -->
+                <div class="conclusion-card">
+                    <h3>Recomendaciones del Consultor</h3>
+                    <p>Se recomienda automatizar las auditorías sobre las <strong>Liquidaciones Adicionales</strong> para frenar fugas de capital. También conviene incentivar la modernización tecnológica en puertos secundarios (como Manta y Esmeraldas) para diversificar y descentralizar la carga física.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [10] Recomendaciones -->
+    <section class="panel" id="sec-recomendaciones">
+        <div class="container text-left">
+            <h2>Recomendaciones</h2>
+            <ul>
+                <li><strong>Infraestructura Digital:</strong> Priorizar la inversión en mantenimiento y ciberseguridad para los canales "Internet" y "Otros Dispositivos" para evitar caídas que paralicen casi la mitad de la recaudación.</li>
+                <li><strong>Rediseño de Procesos:</strong> Auditar internamente los flujos catalogados como "02-LIQUIDACIÓN ADICIONAL" para identificar y corregir demoras burocráticas o exoneraciones mal aplicadas.</li>
+                <li><strong>Descentralización:</strong> Replicar las metodologías de aforo electrónico de Guayaquil hacia puertos secundarios como Manta y Esmeraldas para equilibrar el rendimiento logístico del país.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- [11] Créditos -->
+    <section class="panel" id="sec-creditos">
+        <div class="container text-left">
+            <h2>Créditos</h2>
+            <p><strong>Universidad:</strong> ULEAM - Facultad de Ciencias de la Vida y Tecnologías</p>
+            <p><strong>Carrera:</strong> Ingeniería de Software | <strong>Asignatura:</strong> IS-604 Visualización de Datos (2026-1)</p>
+            <p><strong>Docente:</strong> Ing. Anthony Christopher Legarda Albiño, Mg.</p>
+            <p><strong>Integrantes Grupo 3:</strong></p>
+            <ul>
+                <li>Naomi Carolina Delgado Anchundia</li>
+                <li>Juan Manuel Murillo Lozano</li>
+                <li>Jordan Alexis Meza Guerrero</li>
+            </ul>
+        </div>
+    </section>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
